@@ -65,7 +65,7 @@ C.def('6.3',[
     ['Clefting (the thesis’s sense)','Repositioning a modifier relative to its head. English analogue: “a great city” (normal) and “a city great” (repositioned). This is the thesis’s use of the term, not the English “it-cleft”.'],
     ['Topicalization','Placing the topic of a clause, sentence or text at the very beginning. English: “As for lunch, we skip it.”']]),
   gate('Continue'),
-  T('6.3',1,5),
+  {t:'thesis',id:'6.3',from:1,to:5,bullets:[{from:'numerals or other quantifiers, adjectives, demonstratives, genitive nouns or pronouns, participial or relative clauses, or prepositional phrases.',colon:true,items:['Numerals or other quantifiers','Adjectives','Demonstratives','Genitive nouns or pronouns','Participial or relative clauses','Prepositional phrases']}]},
   MC('6.3-2','Select every sentence that uses fronting, clefting or topicalization.',
     ['Pizza I like.','I like pizza.','A city great was Rome.','Rome was a great city.','As for lunch, we skip it.','We skip lunch.'],[0,2,4],
     '“Pizza I like” is fronting; “A city great was Rome” repositions the modifier (clefting in the thesis’s sense); “As for lunch…” puts the topic first (topicalization).',{multi:true}),
@@ -180,7 +180,7 @@ C.def('7.4',[
     ['11.621','1.542','17.921','8.515'],[0],
     '17,921 ÷ 1,542 = 11.621, matching the table.'),
   gate('Continue'),
-  T('7.4',2,7),
+  {t:'thesis',id:'7.4',from:2,to:7,bullets:[{from:'assorted details, grammatically unnecessary genitive absolutes, adverbs in double adverbial expressions of place, direct references to fulfilled requests, unnecessary explanatory purpose clauses, and the effect of Jesus’ words.<sup>125</sup>',colon:true,items:['Assorted details','Grammatically unnecessary genitive absolutes','Adverbs in double adverbial expressions of place','Direct references to fulfilled requests','Unnecessary explanatory purpose clauses','The effect of Jesus’ words<sup>125</sup>']},{from:'shorten dialogue, replace periphrastic constructions with simple verbs, and replace ἵνα clauses with infinitives.',colon:true,items:['Shorten dialogue','Replace periphrastic constructions with simple verbs','Replace ἵνα clauses with infinitives']}]},
   ACC('7.4-3','The limits of the data',[
     {h:'Software and stop words',html:'<p>Stop words created problems in calculating frequency statistics for Luke-Acts, and the Perseus tool filtered many pronouns.</p>',open:true},
     {h:'No linguistic environments',html:'<p>The software did not allow investigation of the environments around words, or the location of words as heads of clauses.</p>'},

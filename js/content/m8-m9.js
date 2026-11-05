@@ -6,7 +6,7 @@ const APPC={t:'callout',k:'Trace the figures',html:'<p>Optative counts come from
 
 /* ---------------- Module 8 ---------------- */
 C.def('8.1',[
-  T('8.1',0,2),
+  {t:'thesis',id:'8.1',from:0,to:2,bullets:[{from:'the indicative, subjunctive, optative, and injunctive',items:['Indicative','Subjunctive','Optative','Injunctive']},{from:'formal benediction, non-formal blessing, simple request, imprecations, and permission',colon:true,items:['Formal benediction','Non-formal blessing','Simple request','Imprecations','Permission']}]},
   FC('8.1-1','The optative mood',[
     ['What it is','One of the moods of Greek (indicative, subjunctive, optative and, earlier, injunctive). It is not present in Modern Greek.'],
     ['How it looks','Marked formally by an iota directly after the thematic vowel; it uses the secondary endings.'],
@@ -68,7 +68,7 @@ C.def('8.3',[
     ['The sources’ linguistic background','Direct versus indirect speech','Deliberate restraint','None of them'],[1],
     'It concerns the environments in which the optative could appear.',{k:'b'}),
   gate('Continue'),
-  {t:'thesis',id:'8.3',from:3,to:6,splitAt:['Luke-Acts, a Gentile writer, accordingly','Lastly, the most prominent uses']},
+  {t:'thesis',id:'8.3',from:3,to:6,splitAt:['Luke-Acts, a Gentile writer, accordingly','Lastly, the most prominent uses'],bullets:[{from:'the ethnicity of sources and authors, the preference for direct over indirect speech, and thematic impact of an intentionally lower frequency.',items:['The ethnicity of sources and authors','The preference for direct over indirect speech','Thematic impact of an intentionally lower frequency']}]},
   REF('8.3-2','For each of the three explanations, name one piece of evidence for it and one against it.',
     '<p><b>Sources:</b> for, Mark’s single optative and a Semitic verbal system; against, Luke is a native Greek speaker who could add optatives, and the thesis says insertion would be at his discretion. <b>Direct speech:</b> for, the oblique optative needs indirect discourse; against, it does not explain why the volitive and potential uses are also scarce. <b>Restraint:</b> for, Turner’s observation that NT optatives are formal and liturgical; against, intent is hard to prove and a form in decline needs no motive to be rare.</p>',
     ['I gave evidence for each explanation','I gave evidence against each explanation','My evidence came from the thesis']),

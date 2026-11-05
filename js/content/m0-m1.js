@@ -27,7 +27,7 @@ C.def('0.1',[
 C.def('1.1',[
   {t:'thesis',id:'1.1',from:0,to:3,plain:true},
   impact('The major influences behind an individual’s linguistic tendencies and idiosyncrasies include gender, socioeconomic class, temperament, disposition, mood, age, profession, and surroundings.'),
-  {t:'thesis',id:'1.1',from:3,to:4,plain:true,splitAt:['The major influences behind']},
+  {t:'thesis',id:'1.1',from:3,to:4,plain:true,splitAt:['The major influences behind'],bullets:[{from:'gender, socioeconomic class, temperament, disposition, mood, age, profession, and surroundings.',colon:true,items:['Gender','Profession and socioeconomic class','Temperament, disposition, and mood','Age','Surroundings']}]},
   FC('1.1-1','Check your recall: sociolects and social factors',[
     ['Sociolect','A social dialect: a non-regional variety of language used by a particular social group.'],
     ['Social factors linked to variation','Gender, socioeconomic class, temperament, disposition, mood, age, profession and surroundings.'],
@@ -56,11 +56,11 @@ C.def('1.1',[
 /* 1.2 Class and prestige */
 C.def('1.2',[
   {t:'heading',h:'Socioeconomic Class'},
-  {t:'thesis',id:'1.2',from:0,to:9,plain:true,splitAt:['There are two interesting observations']},
+  {t:'thesis',id:'1.2',from:0,to:9,plain:true,splitAt:['There are two interesting observations'],bullets:[{from:'gender, age, and profession.',colon:true,items:['Gender','Age','Profession']}]},
   {t:'placeholder',label:'Placeholder: activity to be added',note:'Recall activity for the four tiers of the modern class model (objective 1.2-1). Replace this block.'},
   gate('Continue'),
   {t:'heading',h:'Class in Ancient Greece'},
-  {t:'thesis',id:'1.2',from:9,to:20,nobar:true},
+  {t:'thesis',id:'1.2',from:9,to:20,nobar:true,splitAt:['The intermediate class was ideally not included'],bullets:[{from:'taxation, military conscription, and forced service to its state or municipality.',colon:true,items:['Taxation','Military conscription','Forced service to its state or municipality']}]},
   MATCH('1.2-2','Match each ancient Greek social role to the modern tier it corresponds to.',
     ['A landowner whose estate is worked by slaves','A small free producer','An artisan or trader','A peasant','An agricultural tenant','A person held in chattel slavery'],
     ['Upper class','Middle class','Working class','Lower class'],[0,1,1,1,2,3],

@@ -86,15 +86,19 @@ B.thesis=function(b){
         const m=p.slice(i).match(/^[^”]*”(<sup>\d+[a-z]?<\/sup>)?/);if(!m)return [p];
         return [p.slice(0,i).trim(),{q:m[0]},p.slice(i+m[0].length).trim()].filter(z=>z);
       });});
-      parts.forEach(p=>{
+      const emit=p=>{
         if(typeof p!=='string'){root.append(h('blockquote',{html:wrapGreek(sup(p.q))}));return;}
         const bl=(b.bullets||[]).find(x=>p.indexOf(x.from)>=0);
         if(!bl){root.append(h('p',{html:wrapGreek(sup(p))}));return;}
-        const i=p.indexOf(bl.from),before=p.slice(0,i).trim()+(bl.colon?':':''),after=p.slice(i+bl.from.length).trim();
+        const i=p.indexOf(bl.from),before=p.slice(0,i).trim()+(bl.colon?':':'');
+        let after=p.slice(i+bl.from.length).trim(),items=bl.items.slice();
+        if(/^(<sup>[^<]*<\/sup>\s*)+$/.test(after)){items[items.length-1]+=after;after='';}
+        else if(/^[;,\u2013-]/.test(after)){after=after.replace(/^[;,\u2013-]+\s*/,'');after=after.charAt(0).toUpperCase()+after.slice(1);}
         if(before)root.append(h('p',{html:wrapGreek(sup(before))}));
-        root.append(h('ul',null,bl.items.map(t=>h('li',null,t))));
-        if(after)root.append(h('p',{html:wrapGreek(sup(after))}));
-      });
+        root.append(h(bl.ordered?'ol':'ul',null,items.map(t=>h('li',{html:wrapGreek(sup(t))}))));
+        if(after)emit(after);
+      };
+      parts.forEach(emit);
     }
   });
   /* notes: include footnotes referenced inside notes (e.g. 33a-d) */
@@ -145,6 +149,30 @@ B.pair=function(b){
 };
 
 /* ---------- seat time table for a module overview ---------- */
+/* ---------- audio summary with downloadable and inline transcript (Module Overview pages) ---------- */
+B.audiosummary=function(b){
+  const a=(C.AUDIO||{})[b.mod];if(!a)return null;
+  const text=((window.TRANSCRIPTS||{})[b.mod]||'').trim();
+  const audio=h('audio',{controls:true,preload:'metadata',src:a.audio,'aria-label':'Audio summary of Module '+b.mod+': '+a.title});
+  const fname='module-'+b.mod+'-summary-transcript.txt';
+  const dl=h('a',{class:'btn small secondary',href:a.transcript,download:fname,role:'button'},'Download the transcript (text file)');
+  /* Build the file from the embedded text so the browser saves it instead of opening it
+     (works from file:// and static hosts alike); fall back to the plain link if Blob is unavailable. */
+  dl.addEventListener('click',function(e){
+    try{
+      if(!text||!window.Blob||!window.URL||!URL.createObjectURL)return;
+      e.preventDefault();
+      const url=URL.createObjectURL(new Blob(['﻿'+text.replace(/\r?\n/g,'\r\n')+'\r\n'],{type:'text/plain;charset=utf-8'}));
+      const x=document.createElement('a');x.href=url;x.download=fname;x.style.display='none';
+      document.body.appendChild(x);x.click();x.remove();
+      setTimeout(function(){URL.revokeObjectURL(url);},1500);
+    }catch(err){}
+  });
+  const det=text?h('details',{class:'transcript'},h('summary',null,'Read the transcript'),text.split(/\n\s*\n/).map(p=>h('p',null,p.trim()))):null;
+  const parts=[h('div',{class:'audio-row'},audio,dl)];
+  if(det)parts.push(det);
+  return C.sec({h:'Module '+b.mod+' audio summary'},parts,{prose:true});
+};
 B.seattime=function(b){
   const m=C.modules.find(x=>x.n===b.mod);
   const rows=m.lessons.filter(l=>!/\.0$/.test(l.id)).map(l=>['<a href="#/lesson/'+l.id+'">'+C.label(l.id)+' '+l.title+'</a>',(C.LESSON_MIN[l.id]||0)+' min']);

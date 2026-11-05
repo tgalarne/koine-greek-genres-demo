@@ -1,4 +1,4 @@
-/* Module Overview pages (Modules 1-8), seat times and module-level objectives.
+/* Module Overview pages (Modules 1-9), completion times, audio summaries and module-level objectives.
    Seat times are planning estimates: module totals come from Learning_Objectives_by_Module.md;
    the split across lessons is an estimate for review. */
 (function(){
@@ -17,7 +17,7 @@ C.LESSON_MIN={
   '8.1':4,'8.2':5,'8.3':6,
   '9.1':4,'9.2':3,'9.3':7,'9.4':6
 };
-C.MODULE_MIN={1:20,2:15,3:15,4:20,5:15,6:15,7:25,8:15};
+C.MODULE_MIN={1:20,2:15,3:15,4:20,5:15,6:15,7:25,8:15,9:20};
 
 /* module-level objectives (draft approved for use in the module overviews) */
 const MO={
@@ -46,7 +46,10 @@ const MO={
  8:[['An','Examine what the optative expresses and compare how often it appears in the two authors’ writing.'],
     ['E','Assess the reliability of the optative counts and judge whether the difference needs an explanation.'],
     ['E','Critique three competing explanations for the difference, naming evidence for and against each.'],
-    ['C','Construct a reasoned argument that weighs all three explanations and proposes further evidence to test the preferred one.']]
+    ['C','Construct a reasoned argument that weighs all three explanations and proposes further evidence to test the preferred one.']],
+ 9:[['U','Explain why reading is a conversation between author and reader, and how the ideas from Modules 1 to 8 (social context, genre, sources, and counted evidence) work together in a reading.'],
+    ['E','Evaluate what the thesis’s conclusions show and what they leave open, and name directions for further study.'],
+    ['C','Construct a short reasoned argument that weighs the competing explanations for the differences between Luke and Plutarch, citing numerical evidence and naming its limits, then check it against a model answer and rubric.']]
 };
 
 const OV={
@@ -57,12 +60,18 @@ const OV={
  5:'<p>This module follows how the authors ordered and narrated events. You will examine Luke’s three reorderings and Plutarch’s six kinds of alteration, and weigh why writing lives rather than histories allowed such freedom with chronology.</p>',
  6:'<p>This optional, advanced module explains how emphasis works in word order and sentence structure. It teaches the technical ideas (the cline of specificity, fronting, clefting and topicalization) through English analogies.</p><p>You can skip it and still follow the rest of the course.</p>',
  7:'<p>The course turns to numbers. You will learn why relative frequencies are needed, then compare pronouns, particles, digrams and vocabulary density in the two authors, and learn to check figures against each other and judge how far numbers can carry an argument.</p>',
- 8:'<p>The last content module takes one feature, the optative mood, and follows it from definition to counts to three competing explanations. You will weigh the evidence for each and build a short reasoned case of your own.</p>'
+ 8:'<p>The last content module takes one feature, the optative mood, and follows it from definition to counts to three competing explanations. You will weigh the evidence for each and build a short reasoned case of your own.</p>',
+ 9:'<p>The final module steps back from the details. You will see how reading works as a conversation between author and reader, look at what the thesis’s conclusions show and what they leave open, write a short argument of your own that weighs the explanations, and take the final quiz.</p>'
 };
 
-for(let n=1;n<=8;n++){
+/* audio summaries and transcripts (files in media/audio, text in data/transcripts.js) */
+C.AUDIO={};
+for(let n=1;n<=9;n++)C.AUDIO[n]={title:(window.AUDIO_TITLES||{})[n]||('Module '+n+' summary'),audio:'media/audio/module-'+n+'-summary.m4a',transcript:'media/audio/module-'+n+'-summary-transcript.txt'};
+
+for(let n=1;n<=9;n++){
   C.def(n+'.0',[
     txt('About this module',OV[n]),
+    {t:'audiosummary',mod:n},
     {t:'outcomes',h:'What you will be able to do',items:MO[n].map(x=>({text:x[1],lvl:x[0]}))},
     {t:'seattime',mod:n}
   ]);

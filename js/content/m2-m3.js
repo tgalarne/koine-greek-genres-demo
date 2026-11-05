@@ -90,7 +90,7 @@ C.def('2.3',[
 ]);
 
 C.def('2.4',[
-  {t:'thesis',id:'2.4',from:0,to:1,plain:true},
+  {t:'thesis',id:'2.4',from:0,to:1,plain:true,bullets:[{from:'creates tension between author and work, limits the meaning-potential of text, and leads to passive consumption of generic texts.',colon:true,items:['Creates tension between author and work','Limits the meaning-potential of text','Leads to passive consumption of generic texts']}]},
   impact('No text is without genre.'),
   MC('2.4-1','What does the thesis mean by the “tyranny of genre”?',
     ['Genres are unnecessary and should be abolished.','Genre can create tension between author and work, limit a text’s meaning-potential and lead to passive consumption.','Authors are forced to write in more than one genre.','Readers are always free from genre.'],[1],
@@ -134,14 +134,14 @@ C.def('3.1',[
     ['Luke wrote nothing that survives.','There are few records, the author is uncertain, and some claims are inferences or have not survived scrutiny.','The Gospel of Luke is fiction.','Scholars agree on every detail of Luke’s life.'],[1],
     'The uncertainty about the historical figure of Luke is the thesis’s stated reason. It applies to a lesser degree to Plutarch.'),
   gate('Continue'),
-  {t:'thesis',id:'3.1',from:2,to:6,nobar:true},
+  {t:'thesis',id:'3.1',from:2,to:6,nobar:true,bullets:[{from:'Antioch in Syria, Troas, and Philippi',colon:true,items:['Antioch in Syria','Troas','Philippi']}]},
   FC('3.1-1','Documented and inferred: Luke',[
     ['Credited with…','The Gospel of Luke and Acts of the Apostles (at least one, perhaps both). <em>Documented.</em>'],
     ['Death','Historical accounts reckon he died about AD 150, aged 84, in the region of Boeotia. <em>Documented.</em>'],
     ['Birth: about AD 66','Calculated backward from the death date. <em>Inferred.</em>'],
     ['Birthplace: Antioch in Syria','The most widely accepted and likely claim, supported by idioms from northern Syria and other evidence. <em>Inferred.</em>']]),
   gate('Continue'),
-  {t:'thesis',id:'3.1',from:6,to:9,nobar:true,splitAt:['Concerning the latter']},
+  {t:'thesis',id:'3.1',from:6,to:9,nobar:true,splitAt:['Concerning the latter'],bullets:[{from:'a non-Jewish Semite, a Hellenic Jew, or a Proselyte.',colon:true,items:['A non-Jewish Semite','A Hellenic Jew','A Proselyte']},{from:'a historian, theologian, physician, littérateur and author, and colleague and companion of Paul.',colon:true,items:['Historian','Theologian','Physician','Littérateur and author','Colleague and companion of Paul']}]},
   SORT('3.1-3','Sort each statement about Luke using the badge system. <b>Documented</b> means reported as fact by sources the thesis cites; <b>Inferred</b> means reasoned from other details.',
     ['Documented','Inferred'],
     [['Credited with the Gospel of Luke and Acts',0],['Died about AD 150 aged 84, per historical accounts',0],['Composed the gospel around Achaia and died in Boeotia (Ellis)',0],['One account says he had neither wife nor child',0],
@@ -167,7 +167,7 @@ C.def('3.2',[
     ['Honors','Roman citizenship from Trajan (name Lucius Mestrius Plutarchus), <em>ornamenta consularia</em>, and Hadrian’s appointment as Procurator of Achaea.'],
     ['Death','About AD 120, more likely after than before.']]),
   gate('Continue'),
-  {t:'thesis',id:'3.2',from:4,to:9,splitAt:['Given the location and topography of the area','He married his wife Tixomena']},
+  {t:'thesis',id:'3.2',from:4,to:9,splitAt:['Given the location and topography of the area','He married his wife Tixomena'],bullets:[{from:'a priesthood and executive office of the Amphictyonic council,<sup>46</sup> Boetiarch, and agonothete (presiding over the Pythian Games).<sup>47</sup>',colon:true,items:['A priesthood','Executive office of the Amphictyonic council<sup>46</sup>','Boetiarch','Agonothete (presiding over the Pythian Games)<sup>47</sup>']}]},
   TL('3.2-2','Plutarch’s life in outline',[
     {d:'About AD 46–47',t:'Born in Chaeronea'},{d:'About AD 66',t:'Studies in Athens under Ammonius'},{d:'About AD 68',t:'Marries Tixomena'},
     {d:'AD 70s',t:'Diplomatic missions to Rome'},{d:'AD 90s',t:'Second journey to Rome; about AD 99 returns to Chaeronea and Delphi'},{d:'Later life',t:'Offices at Delphi; honors from Trajan; appointment by Hadrian'},{d:'About AD 120',t:'Dies'}]),

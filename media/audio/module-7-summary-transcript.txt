@@ -1,0 +1,9 @@
+﻿This is the brief on the linguistic styles of ancient texts. Analyzing raw word-level data like pronouns and vocabulary between Luke-Acts and Plutarch's Caesar, uncovers the deliberate choices these authors used to shape their stories. It's a fascinating peek behind the curtain of ancient storytelling. To see how they built worlds, we first got a look at how they handled people. Bringing us to pronouns.
+
+First, Luke frequently omits extra pronouns to streamline his narrative, using a heavy mix of first and second person pronouns because he loves direct dialogue. Plutarch is almost completely third person, like 97%, relying on indirect reported speech. Think about it. Are we watching a movie where characters speak directly to us or reading a news report where the narrator just summarizes the action?
+
+This fundamental difference naturally dictates the tiny connecting words holding those sentences together. Second, particles and digrams. Luke uses the combination ἐν τῷ (en tō) eight times more often than Plutarch for smooth sentences without clunky parataxis. Plutarch favors asyndeton, intentionally slapping clauses together without any connecting words at all. Are these little particles basically the grammatical duct tape holding ancient Greek sentences together?
+
+Once we see how they tape sentences, the next step is examining their word choices. Finally, vocabulary density. A lower score means more complex vocabulary. Plutarch's Caesar scores 4.3, meaning roughly one in four words is completely new, revealing his massive vocabulary. Luke scores a simpler 13.
+
+Wait, does Luke's simpler vocabulary mean he was just a worse writer? No way. He intentionally streamlined it to perfectly match popular Hellenistic tastes. Whether through direct dialogue, grammatical duct tape, or intentionally simplified vocabulary, these hidden data points prove ancient authors were highly calculating architects of their narratives.

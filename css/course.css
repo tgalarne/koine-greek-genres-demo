@@ -397,3 +397,11 @@ sup{font-size:.7em;line-height:0;vertical-align:baseline;position:relative;top:-
 body.show-annot section.idonly,body.show-annot div.idonly{display:block}
 /* flashcard fronts: balance lines so no single word is left alone on the last line */
 .fc .face .t,.fc .face .t span{text-wrap:balance}
+/* audio summary on Module Overview pages */
+.block audio{display:block;max-width:100%}
+.audio-row{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center}
+.audio-row audio{flex:1 1 300px;min-width:0}
+.audio-row .btn{flex:0 0 auto}
+details.transcript{margin-top:var(--space-3);border:2px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-surface);padding:0 var(--space-4)}
+details.transcript summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--color-primary)}
+details.transcript[open] summary{border-bottom:1px solid var(--color-hair);margin-bottom:var(--space-3)}

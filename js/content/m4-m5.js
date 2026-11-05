@@ -22,7 +22,7 @@ C.def('4.1',[
 ]);
 
 C.def('4.2',[
-  T('4.1',9,12),
+  {t:'thesis',id:'4.1',from:9,to:12,bullets:[{from:'omission, combination, substitution, and change in form.',colon:true,items:['Omission','Combination','Substitution','Change in form']}]},
   T('4.1',12,17),
   {t:'callout',k:'Illustrations',html:ILL},
   MATCH('4.2-1','Each pair shows a source sentence and the edited version. Match each pair to the category of omission it illustrates.',
@@ -129,7 +129,7 @@ C.def('5.1',[
     ['Luke moves the Call of the Twelve before the Summary of Travel and Healing, so that the Twelve are an appropriate audience for the Beatitudes.','Luke moves the Last Supper before the True Kindred of Jesus.','Luke removes all three pairs of passages.','Luke puts every event in the order Mark does.'],[0],
     'The thesis names three pairs; the Call of the Twelve and the Summary is one, and the Beatitudes are inserted after the Summary.'),
   gate('Continue'),
-  T('5.1',5,10),
+  {t:'thesis',id:'5.1',from:5,to:10,bullets:[{from:'to indicate setting, create appropriate audiences,<sup>79</sup> and to prevent the separation of paired thematic elements.',items:['To indicate setting','Create appropriate audiences<sup>79</sup>','To prevent the separation of paired thematic elements']}]},
   REORDER('5.1-2','Put the events in order. Use the move up and move down buttons. The order <em>between</em> the pairs follows the Gospels.',[
     {label:'Mark’s order (the source)',items:['Summary of Travel and Healing','Call of the Twelve','True Kindred of Jesus','Parable of the Sower','Prediction of the Traitor','Last Supper'],fb:'In Mark the Summary precedes the Call, the True Kindred precedes the Sower, and the Prediction precedes the Last Supper.'},
     {label:'Luke’s order',items:['Call of the Twelve','Summary of Travel and Healing','Parable of the Sower','True Kindred of Jesus','Last Supper','Prediction of the Traitor'],fb:'Within each of the three pairs, Luke reverses the order he found in Mark.'}],'matching and reordering'),
@@ -154,9 +154,9 @@ C.def('5.2',[
     ['Transfer of actions','Conflation of similar items','Fabrication of context','Chronological displacement'],[1],
     'Treating two similar items as one is conflation, as with the lex Trebonia and lex Licinia Pompeia in <em>Caesar</em> 14.'),
   gate('Continue'),
-  {t:'thesis',id:'5.2',from:9,to:11,splitAt:['The trip to Nicomedes is correctly placed']},
+  {t:'thesis',id:'5.2',from:9,to:11,splitAt:['The trip to Nicomedes is correctly placed'],bullets:[{from:'his trip to Nicomedes, his adventure with the pirates, and his studies in Rhodes - in that order.',colon:true,items:['His trip to Nicomedes','His adventure with the pirates','His studies in Rhodes'],ordered:true}]},
   gate('Continue'),
-  T('5.2',11,13),
+  {t:'thesis',id:'5.2',from:11,to:13,bullets:[{from:'open doors to the house, maids running hither and thither to fetch Pompeia, Clodius’ nervous inability to remain where he was deposited, the playfulness of Aurelia’s maid, Aurelia’s formidability and decisiveness, the menfolks’ cries for vengeance, and the wives’ return and gossip.',colon:true,items:['Open doors to the house','Maids running hither and thither to fetch Pompeia','Clodius’ nervous inability to remain where he was deposited','The playfulness of Aurelia’s maid','Aurelia’s formidability and decisiveness','The menfolks’ cries for vengeance','The wives’ return and gossip']}]},
   MATCH('5.2-2','Match each example to the type of alteration.',
     ['Three senate debates on the Catilinarian conspiracy appear as one','Cato’s dispatch to Cyprus (58 BC) is implied to be recent (56 BC)','Nicomedes, the pirates and Rhodes are placed together before the return to Rome','The Rubicon speech is Caesar’s in <em>Caesar</em> but Antony’s and Crassus’s in <em>Antony</em>','The dagger the Arverni displayed, which Caesar smiled upon seeing','The Bona Dea scene: open doors, running maids, Aurelia’s formidability'],
     ['Conflation','Chronological compression','Chronological displacement','Transfer of actions','Fabrication of context','Imaginative elaboration'],[0,1,2,3,4,5],
@@ -176,7 +176,7 @@ C.def('5.2',[
 ]);
 
 C.def('5.3',[
-  {t:'thesis',id:'5.3',from:0,to:3,pullQuote:['“The ancient Hellenistic world']},
+  {t:'thesis',id:'5.3',from:0,to:3,pullQuote:['“The ancient Hellenistic world'],bullets:[{from:'source, theme, and literary and theological motifs.',colon:true,items:['Source','Theme','Literary and theological motifs']}]},
   ACC('5.3-1','A life is not a history',[
     {h:'A history',html:'<p>A continuous account of events, ideally in order.</p>',open:true},
     {h:'A life',html:'<p>An account of a person’s character. A small matter, a word or a jest may reveal more than a battle.</p>'}]),

@@ -20,7 +20,7 @@ C.titleCase=function(s){
     return t.charAt(0).toUpperCase()+t.slice(1);
   }).join(' ');
 };
-C.modules.forEach(m=>{if(m.n>=1&&m.n<=8)m.lessons.unshift({id:m.n+'.0',title:'Module Overview'});});
+C.modules.forEach(m=>{if(m.n>=1&&m.n<=9)m.lessons.unshift({id:m.n+'.0',title:'Module Overview'});});
 C.modules.forEach(m=>{m.title=C.titleCase(m.title);m.lessons.forEach(l=>{l.title=C.titleCase(l.title);});});
 C.order=[];C.modules.forEach(m=>m.lessons.forEach(l=>{l.mod=m;C.order.push(l.id);}));
 /* menu label: [Module #:Lesson #]; the Welcome module has none */
@@ -119,7 +119,7 @@ function cover(){
       h('a',{class:'btn ghost',href:'#/design'},'Design and alignment view'))));
   const body=h('div',{class:'wrap cover-body'});
   body.append(h('p',{class:'desc'},'This demo course is built from an undergraduate thesis in Classics and sociolinguistics. You will learn how social class, prestige and genre shape how ancient authors wrote and how readers read them, then work with real frequency data from Luke-Acts and Plutarch’s Caesar to weigh competing explanations for the differences between the two authors.'),
-    h('p',{class:'nles'},(C.TOTAL-8)+' Lessons · 8 Module Overviews · About 170 minutes in all · Modules 4 and 6 are optional'));
+    h('p',{class:'nles'},(C.TOTAL-9)+' Lessons · 9 Module Overviews · About 170 minutes in all · Modules 4 and 6 are optional'));
   const ol=h('ol',{class:'outline'});
   body.append(h('h2',{style:'font-size:var(--text-h3);margin:var(--space-6) 0 0'},'Course outline'));
   C.modules.forEach(m=>{
