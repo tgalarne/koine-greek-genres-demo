@@ -127,13 +127,37 @@ C.def('1.4',[
     ['The narrator could only have described the event one way.','Every event has exactly one correct description.','The narrator selects details, descriptions and forms to represent the event and make a point.','The narrator’s social position has no effect on the wording.'],[2],
     'Because narration involves decisions about details, descriptions, forms and structures, it is a representation of the narrator’s intent rather than a neutral record.'),
   gate('Continue'),
+  {t:'labeled',obj:'1.4-4',h:'Worked example: where the writer chose',w:760,
+    intro:'Open each numbered marker to see one place where a writer chose between wordings. Then try it yourself on a second paragraph.',
+    img:'media/images/news-paragraph.svg',
+    alt:'A short news paragraph about a city library closure. City officials defend the decision to close it, and critics reply that it abandons the neighborhood. Some phrases are underlined.',
+    text:'City officials defended the decision to close the library, saying residents had simply stopped using it. Critics said the closure, announced on a Friday evening, abandons the neighborhood.',
+    markers:[
+      {x:29.3,y:18.4,title:'Form: “defended”',html:'<p>A word choice that implies an attack. Alternatives: “explained” or “announced.”</p>'},
+      {x:47.6,y:41.7,title:'Description: “simply stopped using it”',html:'<p>This is the officials’ framing, and “simply” minimizes. Alternative: “usage had declined 30%.”</p>'},
+      {x:41.8,y:64.9,title:'Detail: “announced on a Friday evening”',html:'<p>The writer chose to include timing, which hints at burying bad news. Leaving it out reads neutrally.</p>'},
+      {x:92.1,y:67.1,c:true,title:'Structure: officials first, critics second',html:'<p>The order gives the officials the frame and the critics the reply. Reversing it shifts the emphasis.</p>'}]},
+  {t:'callout',k:'Now you try: read this paragraph',html:'<p>Protesters flooded the square on Saturday, and police moved in after dark. The mayor called the gathering unlawful, though organizers said it was peaceful.</p>'},
+  MC('1.4-4','Select the two phrases where the writer chose between wordings.',
+    ['“flooded the square”','“called the gathering unlawful”','“on Saturday”','“The mayor”','“organizers said”'],[0,1],
+    'The two choices are in how the writer worded the event: a form choice (“flooded”) and a description choice (the mayor’s label leads).',
+    {multi:true,optfb:[
+      'A form choice. “Gathered in” or “entered” would describe the same event without implying a surge.',
+      'A description choice. The writer reports the mayor’s label as the headline claim; the paragraph could have led with the organizers’ view.',
+      'Plain reporting. No loaded alternative changes what it signals.',
+      'Identifying the speaker is neutral here.',
+      'Attribution is plain reporting. The choice sits in what is attributed, not in the verb.']}),
+  gate('Continue'),
   quote('“I was crawling through the intersection when a cyclist darted out.”','Narrator 1, a commuter driver'),
   quote('“Another cyclist was hit by a driver who failed to yield. This keeps happening.”','Narrator 2, a cycling-advocacy volunteer'),
   quote('“At 8:14 a.m. a collision occurred between a vehicle and a cyclist at the intersection.”','Narrator 3, a police incident report'),
   MC('1.4-3','Which narrator’s wording most clearly reveals an official, professional position, and how?',
     ['Narrator 1, because it uses the first person','Narrator 2, because it names a cause','Narrator 3, because the impersonal, time-stamped wording keeps the writer out of the account and avoids assigning blame','None of them: wording never reveals a social position'],[2],
     'The report’s register (impersonal, precise, no stance on fault) reflects an institutional role. Narrators 1 and 2 each frame the event from their own position as driver and as advocate.'),
-  gate('Continue'),
+]);
+
+/* Placeholder for objective 1.4-4, replaced in the lesson by a labeled graphic and a multiple-response check: shown on the Design and alignment page, not inside a lesson */
+C.def('removed14',[
   {t:'placeholder',label:'Placeholder: activity to be added',note:'Activity for objective 1.4-4: annotate a short news paragraph, marking two places where the writer chose between wordings. Replace this block.'}
 ]);
 })();

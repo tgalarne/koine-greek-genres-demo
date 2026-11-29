@@ -405,3 +405,40 @@ body.show-annot section.idonly,body.show-annot div.idonly{display:block}
 details.transcript{margin-top:var(--space-3);border:2px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-surface);padding:0 var(--space-4)}
 details.transcript summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--color-primary)}
 details.transcript[open] summary{border-bottom:1px solid var(--color-hair);margin-bottom:var(--space-3)}
+
+/* scenario block (Lesson 8.3 mockup) */
+.scn{background:var(--color-surface);border:2px dashed var(--color-border);border-radius:var(--radius-sm);padding:var(--space-4)}
+.scn .qtype{font:700 var(--text-xs)/1 var(--font-body);text-transform:uppercase;letter-spacing:.08em;color:var(--color-accent);margin-bottom:8px}
+.scn-scene{display:flex;flex-direction:column;gap:var(--space-3);margin-top:var(--space-4)}
+.scn-line{display:flex;gap:var(--space-3);align-items:flex-start}
+.scn-line.you{justify-content:flex-end}
+.scn-av{flex:0 0 40px;height:40px;border-radius:50%;background:var(--color-primary);color:var(--color-on-primary);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:var(--text-sm)}
+.scn-bub{max-width:min(36rem,100%);padding:var(--space-3) var(--space-4);border-radius:var(--radius-sm);background:var(--color-bg);border:1px solid var(--color-border)}
+.scn-line.you .scn-bub{background:var(--color-surface-alt)}
+.scn-who{display:block;font:700 var(--text-xs)/1.2 var(--font-body);color:var(--color-text-muted);margin-bottom:4px}
+.scn-opts{display:flex;flex-direction:column;gap:var(--space-2);align-items:stretch}
+.scn-opts .btn{height:auto;padding:var(--space-3) var(--space-4);text-align:left;justify-content:flex-start;line-height:1.35}
+.scn-scene>.btn{align-self:flex-start}
+.scn-end{margin-top:var(--space-4);padding:var(--space-4);border-radius:var(--radius-sm);border:2px solid var(--color-primary);background:var(--color-bg)}
+.scn-end h3{margin:0 0 var(--space-2)}
+.scn-end .actions{display:flex;flex-wrap:wrap;gap:var(--space-3)}
+
+/* labeled graphic (Lesson 1.4 mockup) and per-option feedback */
+.lg{margin:var(--space-4) auto 0}
+.lg-stage{position:relative;line-height:0}
+.lg-stage img{display:block;width:100%;height:auto;border:1px solid var(--color-border);border-radius:var(--radius-sm);-webkit-user-drag:none;user-select:none}
+.lg-pin{position:absolute;transform:translate(-50%,calc(-100% - 3px));width:clamp(24px,4.2vw,32px);height:clamp(24px,4.2vw,32px);padding:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px #1F3A5F;background:#1F3A5F;color:#fff;font:800 var(--text-sm)/1 var(--font-body);cursor:pointer;display:flex;align-items:center;justify-content:center;animation:lgpulse 2s ease-out infinite}
+/* the image is white in both themes, so markers use the light-theme blue and white, not the theme tokens */
+.lg-pin.c{transform:translate(-50%,-50%)}
+.lg-pin.seen{animation:none;opacity:.85}
+.lg-pin.on{animation:none;background:#9C3D2A;box-shadow:0 0 0 2px #9C3D2A}
+@keyframes lgpulse{0%{box-shadow:0 0 0 2px #1F3A5F,0 0 0 2px rgba(31,58,95,.35)}70%{box-shadow:0 0 0 2px #1F3A5F,0 0 0 10px rgba(31,58,95,0)}100%{box-shadow:0 0 0 2px #1F3A5F,0 0 0 2px rgba(31,58,95,0)}}
+@media (prefers-reduced-motion:reduce){.lg-pin{animation:none}}
+/* the card opens over the image: smaller than the image, centered, with the image dimmed behind it so it reads as a layer on top */
+.lg-stage.open::after{content:'';position:absolute;inset:0;z-index:1;background:rgba(0,0,0,.35);border-radius:var(--radius-sm)}
+.lg-card{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:min(78%,20rem);box-sizing:border-box;line-height:1.4;padding:var(--space-3) var(--space-4);border:2px solid var(--color-primary);border-radius:var(--radius-sm);background:var(--color-surface);box-shadow:0 10px 28px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2)}
+.lg-card[hidden]{display:none}
+.lg-card h3{margin:0;font-size:var(--text-base);line-height:1.25}
+.lg-card>div p{margin:0;font-size:var(--text-sm)}
+.lg-card .btn{height:40px;min-height:40px;padding:0 var(--space-4);font-size:var(--text-xs)}
+.optfb{display:block;margin-top:4px;font-size:var(--text-sm);color:var(--color-text-muted)}

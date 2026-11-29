@@ -173,6 +173,34 @@ B.audiosummary=function(b){
   if(det)parts.push(det);
   return C.sec({h:'Module '+b.mod+' audio summary'},parts,{prose:true});
 };
+/* Labeled graphic (mockup of a Rise labeled-graphic block): explore-only, nothing is scored or saved, so it restarts on every visit.
+   Markers are buttons beside the words they label; a marker opens a card over the image (Esc or Close dismisses it).
+   The paragraph in the image is also given as real text. */
+B.labeled=function(b){
+  const id=C.uid(),seen=new Set();let open=-1;
+  const G2=wrapGreek;
+  const count=h('p',{class:'tnote'},'0 of '+b.markers.length+' markers opened');
+  const card=h('div',{class:'lg-card',id:'lgp'+id,role:'dialog','aria-modal':'false',hidden:true});
+  const pins=b.markers.map((m,i)=>h('button',{type:'button',class:'lg-pin'+(m.c?' c':''),'aria-expanded':'false','aria-controls':'lgp'+id,'aria-label':'Marker '+(i+1)+': '+m.title.replace(/[“”]/g,'"'),style:'left:'+m.x+'%;top:'+m.y+'%',onclick:()=>show(i)},String(i+1)));
+  function close(back){
+    const was=open;open=-1;card.hidden=true;card.innerHTML='';stage.classList.remove('open');
+    pins.forEach(p=>{p.inert=false;p.setAttribute('aria-expanded','false');p.classList.remove('on');});
+    if(back&&was>=0)pins[was].focus();
+  }
+  function show(i){
+    open=i;seen.add(i);const m=b.markers[i];
+    pins.forEach((p,k)=>{p.inert=true;p.setAttribute('aria-expanded',k===i?'true':'false');p.classList.toggle('on',k===i);if(seen.has(k))p.classList.add('seen');});
+    const t=h('h3',{id:'lgt'+id,tabindex:'-1',html:G2(m.title)});
+    card.setAttribute('aria-labelledby','lgt'+id);
+    card.innerHTML='';card.append(t,h('div',{html:G2(m.html)}),h('button',{type:'button',class:'btn small secondary',onclick:()=>close(true)},'Close marker '+(i+1)));
+    card.hidden=false;stage.classList.add('open');t.focus({preventScroll:true});
+    count.textContent=seen.size+' of '+b.markers.length+' markers opened';
+  }
+  const stage=h('div',{class:'lg-stage'},h('img',{src:b.img,alt:b.alt,draggable:'false'}),pins,card);
+  const wrap=h('div',{class:'lg',style:'max-width:'+(b.w||760)+'px',onkeydown:e=>{if(e.key==='Escape'&&open>=0){e.preventDefault();close(true);}}},stage,count,
+    b.text?h('details',{class:'transcript'},h('summary',null,'Read the paragraph as text'),h('p',{html:G2(b.text)})):null);
+  return C.sec(b,[b.intro?h('p',null,b.intro):null,wrap],{prose:true});
+};
 B.seattime=function(b){
   const m=C.modules.find(x=>x.n===b.mod);
   const rows=m.lessons.filter(l=>!/\.0$/.test(l.id)).map(l=>['<a href="#/lesson/'+l.id+'">'+C.label(l.id)+' '+l.title+'</a>',(C.LESSON_MIN[l.id]||0)+' min']);

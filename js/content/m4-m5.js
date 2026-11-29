@@ -175,6 +175,12 @@ C.def('5.2',[
     ['I chose one alteration','I gave evidence from the thesis','I compared it with another alteration'])
 ]);
 
+/* Placeholders for objective 5.3-2, replaced in the lesson by a process block and a sequencing check: shown on the Design and alignment page, not inside a lesson */
+C.def('removed53',[
+  {t:'placeholder',label:'Placeholder: activity to be added',note:'Activity for objective 5.3-2: the reasoning behind the alterations (aim, choice, alteration). Replace this block.'},
+  {t:'placeholder',label:'Placeholder: assessment to be added',note:'Knowledge check for objective 5.3-2: ordering the reasoning that accounts for Plutarch’s alterations (aim, choice, alteration). Replace this block.'}
+]);
+
 C.def('5.3',[
   {t:'thesis',id:'5.3',from:0,to:3,pullQuote:['“The ancient Hellenistic world'],bullets:[{from:'source, theme, and literary and theological motifs.',colon:true,items:['Source','Theme','Literary and theological motifs']}]},
   ACC('5.3-1','A life is not a history',[
@@ -184,8 +190,18 @@ C.def('5.3',[
     ['A life tries to reveal character and may sacrifice strict chronology; a history aims at a continuous account of events.','A life is always shorter than a history.','A history is always false.','A life is written only about gods.'],[0],
     'Plutarch’s statement of aim: “it is not histories we are writing, but Lives.”'),
   gate('Continue'),
-  {t:'placeholder',label:'Placeholder: activity to be added',note:'Activity for objective 5.3-2: the reasoning behind the alterations (aim, choice, alteration). Replace this block.'},
-  {t:'placeholder',label:'Placeholder: assessment to be added',note:'Knowledge check for objective 5.3-2: ordering the reasoning that accounts for Plutarch’s alterations (aim, choice, alteration). Replace this block.'},
+  PROC('5.3-2','From aim to alteration',[
+    {h:'The aim',html:'<p>Plutarch writes lives, not histories. He says it is not histories he is writing but Lives.</p>'},
+    {h:'What reveals character',html:'<p>A small matter, a word or a jest can show more than battles.</p>'},
+    {h:'Freedom of method',html:'<p>Chronology is one method among several. Others include source, theme and literary or theological motifs.</p>'},
+    {h:'The choice',html:'<p>He felt no duty to give a continuous history. He could trade chronological, contextual, personal or causal accuracy for a better-flowing narrative or larger theme.</p>'},
+    {h:'The alteration',html:'<p>Every alteration was conscious and purposeful. The lesson 5.2 examples (the Rubicon speech, the dagger, Bona Dea) are cases of the chain.</p>'}],
+    {h:'The chain',html:'<p>The chain links the aim to the choice to the alteration.</p>'},
+    {h:'From aim to alteration',html:'Plutarch says he writes Lives, not histories. Follow how that aim leads to his alterations.'}),
+  MC('5.3-2','Which sequence correctly traces Plutarch’s reasoning?',
+    ['Alteration → aim → freedom of method → conscious choice','Freedom of method → alteration → aim → conscious choice','Aim (lives) → freedom of method → conscious choice → alteration','Conscious choice → aim → alteration → freedom of method'],[2],
+    'The aim comes first, and the alteration is its result.',
+    {optfb:['This runs backwards, treating the aim as an excuse added afterward.','The aim has to precede the choice it explains.','The aim comes first and the alteration is its result.','Freedom of method is what makes the choice possible, not a result of it.']}),
   gate('Continue'),
   T('5.3',3,6),
   quote('“Similarly, it is very doubtful that Luke intends to give a chronological sequence at all except in the broadest outline.”','Ellis, quoted in the thesis'),

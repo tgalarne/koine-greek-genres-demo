@@ -55,6 +55,19 @@ C.def('flags82',[
     ['I gave a clear yes or no','I allowed for the questionable figures','I referred to the size of the gap'])
 ]);
 
+/* Reflection prompts (objectives 8.3-2, 8.3-3 and 8.3-4), replaced in the lesson by the scenario: shown on the Design and alignment page, not inside a lesson */
+C.def('removed83',[
+  REF('8.3-2','For each of the three explanations, name one piece of evidence for it and one against it.',
+    '<p><b>Sources:</b> for, Mark’s single optative and a Semitic verbal system; against, Luke is a native Greek speaker who could add optatives, and the thesis says insertion would be at his discretion. <b>Direct speech:</b> for, the oblique optative needs indirect discourse; against, it does not explain why the volitive and potential uses are also scarce. <b>Restraint:</b> for, Turner’s observation that NT optatives are formal and liturgical; against, intent is hard to prove and a form in decline needs no motive to be rare.</p>',
+    ['I gave evidence for each explanation','I gave evidence against each explanation','My evidence came from the thesis']),
+  REF('8.3-3','Defend which explanation, or combination, is best supported.',
+    '<p>A defensible position: a combination. The thesis itself concludes that the scarcity is attributable to all three factors, with direct speech and the sources limiting the environments and restraint shaping the uses that remain. A strong answer says which carries most weight and why.</p>',
+    ['I took a position','I used at least two pieces of evidence','I addressed an objection']),
+  REF('8.3-4','Propose a further piece of evidence that would test your preferred explanation.',
+    '<p>Examples: count optatives in other Parallel Lives written in indirect speech (tests the direct-speech explanation); compare optative use in Greek writers of Jewish background who write in indirect discourse (tests the sources); compare the optatives in prayers and formal passages against narrative in the New Testament (tests restraint).</p>',
+    ['My proposal would produce a clear result','It targets my preferred explanation'])
+]);
+
 C.def('8.3',[
   {t:'thesis',id:'8.3',from:0,to:3,pullUp:'The other possibility to explain',splitAt:['Thus when he learned Greek']},
   TABS('8.3-1','Three competing explanations',[
@@ -69,15 +82,37 @@ C.def('8.3',[
     'It concerns the environments in which the optative could appear.',{k:'b'}),
   gate('Continue'),
   {t:'thesis',id:'8.3',from:3,to:6,splitAt:['Luke-Acts, a Gentile writer, accordingly','Lastly, the most prominent uses'],bullets:[{from:'the ethnicity of sources and authors, the preference for direct over indirect speech, and thematic impact of an intentionally lower frequency.',items:['The ethnicity of sources and authors','The preference for direct over indirect speech','Thematic impact of an intentionally lower frequency']}]},
-  REF('8.3-2','For each of the three explanations, name one piece of evidence for it and one against it.',
-    '<p><b>Sources:</b> for, Mark’s single optative and a Semitic verbal system; against, Luke is a native Greek speaker who could add optatives, and the thesis says insertion would be at his discretion. <b>Direct speech:</b> for, the oblique optative needs indirect discourse; against, it does not explain why the volitive and potential uses are also scarce. <b>Restraint:</b> for, Turner’s observation that NT optatives are formal and liturgical; against, intent is hard to prove and a form in decline needs no motive to be rare.</p>',
-    ['I gave evidence for each explanation','I gave evidence against each explanation','My evidence came from the thesis']),
-  REF('8.3-3','Defend which explanation, or combination, is best supported.',
-    '<p>A defensible position: a combination. The thesis itself concludes that the scarcity is attributable to all three factors, with direct speech and the sources limiting the environments and restraint shaping the uses that remain. A strong answer says which carries most weight and why.</p>',
-    ['I took a position','I used at least two pieces of evidence','I addressed an objection']),
-  REF('8.3-4','Propose a further piece of evidence that would test your preferred explanation.',
-    '<p>Examples: count optatives in other Parallel Lives written in indirect speech (tests the direct-speech explanation); compare optative use in Greek writers of Jewish background who write in indirect discourse (tests the sources); compare the optatives in prayers and formal passages against narrative in the New Testament (tests restraint).</p>',
-    ['My proposal would produce a clear result','It targets my preferred explanation']),
+  {t:'scenario',obj:['8.3-2','8.3-3','8.3-4'],who:'Seminar peer',
+    intro:'You are presenting a draft argument about the optative gap to a skeptical peer in a seminar. Choose how to respond; the peer will push back on whichever explanation you pick. This scenario is not graded.',
+    scenes:{
+      s1:{title:'Opening claim',desc:'A seminar room. Your peer sits across the table with a printout of the optative counts, one eyebrow raised.',
+        say:'Luke-Acts has 28 optatives and <em>Caesar</em> has far more. What explains the gap?',
+        opts:[{t:'The sources’ linguistic background',go:'s2a'},{t:'Direct versus indirect speech',go:'s2b'},{t:'Deliberate restraint',go:'s2c'}]},
+      s2a:{title:'The sources’ background',desc:'Your peer leans forward and taps the line about Mark on the printout.',
+        say:'Mark has one optative and came from a Jewish background, so Luke’s sources lacked it?',
+        opts:[
+          {t:'“That is documented, so it settles it.”',fb:'Mark’s background rests on tradition, which counts as inferred, not documented.',go:'retry'},
+          {t:'“It rests on inference. I would test it against Luke’s other sources.”',fb:'Right. This is the Module 3 documented-versus-inferred skill applied.',go:'s3'},
+          {t:'“The counts speak for themselves.”',fb:'Counts alone cannot separate a source’s habits from the author’s.',go:'retry'}]},
+      s2b:{title:'Direct versus indirect speech',desc:'Your peer turns the printout around and points to the figure for Caesar.',
+        say:'The lesson gives <em>Caesar</em> 1,994. Does the speech preference apply there too?',
+        opts:[
+          {t:'“Count the indirect-speech environments in both texts.”',fb:'Good: a testable move. It also ties to the 8.2 data-check flag on the 1,994 figure.',go:'s3'},
+          {t:'“Yes, equally.”',fb:'That assumes the two texts use speech alike, without checking.',go:'retry'},
+          {t:'“Trust the printed figure.”',fb:'The 1,994 is flagged as questionable.',go:'retry'}]},
+      s2c:{title:'Deliberate restraint',desc:'Your peer sits back and folds their arms, unconvinced.',
+        say:'Restraint implies choice. How would you tell that from habit?',
+        opts:[
+          {t:'“Compare against Luke’s editing habits from Module 4.”',fb:'Good: it looks for independent evidence of choice.',go:'s3'},
+          {t:'“It cannot be tested.”',fb:'That is this explanation’s main weakness, and worth stating plainly.',go:'s3'},
+          {t:'“Luke avoided it on purpose, obviously.”',fb:'That restates the claim rather than supporting it.',go:'retry'}]},
+      s3:{title:'Convergence',desc:'Your peer puts the printout down and looks at you directly.',
+        say:'Could more than one explanation be true?',
+        opts:[{t:'“One cause.”',go:'e1'},{t:'“A combination, with evidence for each part.”',go:'e2'},{t:'“None survives scrutiny.”',go:'e3'}]}},
+    endings:{
+      e1:{title:'Ending 1: one cause',html:'<p>A single cause leaves part of the gap unexplained. Mark’s one optative speaks to what the sources could supply, the preference for direct speech to where the oblique optative could appear, and restraint to the uses that remain. Any one explanation on its own has to set aside the evidence for the other two.</p>'},
+      e2:{title:'Ending 2: a combination',html:'<p>This is the strongest argument. Each part is backed by its own evidence and has its own test: the sources (Mark’s single optative; Luke’s other sources), direct speech (the New Testament’s preference for direct discourse; indirect-speech environments in both texts), and restraint (the formal, liturgical uses; Luke’s editing habits from Module 4).</p>'},
+      e3:{title:'Ending 3: none survives',html:'<p>Rejecting all three is defensible, but it needs stronger evidence than the thesis gives. You would need a count of indirect-speech environments in both texts, an independent figure for the optative in Luke’s other sources, and some evidence of intent apart from the rarity itself. Until then the numbers establish that the difference exists more securely than they establish its cause.</p>'}}},
   REF('8.3-5','Case file. Compose a short, reasoned argument that weighs all three explanations. Use these headings: Question, Evidence, Three explanations, Limits of the numbers, Verdict.',
     '<p><b>Question:</b> why is the optative scarce in Luke-Acts and abundant in <em>Caesar</em>? <b>Evidence:</b> 7.95 against about 1,237 per 10,000 words; Mark has one optative. <b>Explanations:</b> sources, speech type, restraint, each weighed. <b>Limits:</b> some figures disagree, no significance test, software limits. <b>Verdict:</b> likely a combination, with the numbers establishing the difference more securely than its cause.</p>',
     ['I stated the question','I weighed all three explanations','I named limits of the numbers','I reached a verdict'],'Write on paper or here; either way, compare with the model.')

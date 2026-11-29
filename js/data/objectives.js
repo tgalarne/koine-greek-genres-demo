@@ -115,7 +115,7 @@ window.OBJ=[
 "id": "1.4-4",
 "lvl": "Ap",
 "obj": "Annotate a modern news paragraph, marking two places where the writer chose between wordings.",
-"act": "Text + knowledge check: news paragraph",
+"act": "Labeled graphic (worked example) + knowledge check: news paragraph",
 "asm": "MS",
 "note": "Select the phrases that were choices"
 },

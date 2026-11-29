@@ -47,6 +47,7 @@ function mcBody(b,opts){
       if(isSel&&isAns){lab.classList.add('good');res.textContent='✔ Correctly selected';}
       else if(isSel&&!isAns){lab.classList.add('bad');res.textContent='✘ Incorrectly selected';}
       else if(!isSel&&isAns){lab.classList.add('bad');res.textContent=multi?'✘ Incorrectly unselected':'✘ This was the correct answer';}
+      if(b.optfb&&b.optfb[i])lab.querySelector('.lbl').append(h('span',{class:'optfb',html:G(b.optfb[i])}));
     });
     verdict(box,ok,ok?(b.fbOK||b.fb):(b.fbNo||b.fb));
     submit.hidden=true;
@@ -56,7 +57,7 @@ function mcBody(b,opts){
     C.live(ok?'Correct.':'Incorrect.');
   }},'Submit');
   const again=h('button',{class:'btn small secondary',type:'button',hidden:true,onclick:()=>{
-    inputs.forEach(x=>{x.checked=false;x.disabled=false;});labels.forEach(l=>{l.lab.classList.remove('good','bad');l.res.textContent='';});
+    inputs.forEach(x=>{x.checked=false;x.disabled=false;});labels.forEach(l=>{l.lab.classList.remove('good','bad');l.res.textContent='';l.lab.querySelectorAll('.optfb').forEach(f=>f.remove());});
     box.className='verdict';box.innerHTML='';submit.hidden=false;submit.disabled=true;again.hidden=true;
   }},'Take again');
   return {form,box,actions:h('div',{class:'actions'},submit,again)};
@@ -178,6 +179,45 @@ B.ref=function(b){
   const rub=h('ul',{class:'rubric','aria-label':'Self-assessment checklist'},(b.rubric||[]).map((r,i)=>h('li',null,h('label',null,h('input',{type:'checkbox'}),h('span',{html:G(r)})))));
   rev.append(h('h3',{tabindex:'-1',style:'font-size:var(--text-lg);margin-bottom:8px'},'Compare your answer'),model,h('p',{html:'<b>Rubric: tick what your answer did</b>'}),rub,h('p',{class:'tnote'},'This is self-assessed. It is not scored and does not count toward the pass score or lesson completion.'));
   return h('section',{class:'block'},C.annot(b,'check'),h('div',{class:'ref'},h('div',{class:'qtype'},'Optional reflection · Not graded'),h('p',{class:'prose',style:'font-size:var(--text-lg);font-weight:700;margin:0 0 8px',html:G(b.q)}),b.hint?h('p',{class:'tnote',html:G(b.hint)}):null,ta,h('div',{class:'actions'},btn),rev));
+};
+
+/* ---------- scenario: ungraded branching dialogue (mockup of a Rise scenario block) ---------- */
+/* Authoring limits mirror Rise: up to 3 responses per scene; go = scene id | 'retry' | ending id. Text-only character (no photos in the demo). */
+B.scenario=function(b,ctx){
+  const sc=b.scenes,en=b.endings,ini=b.who.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  let released=false;
+  const log=h('div',{class:'scn-log','aria-live':'polite'});
+  const line=(who,html,peer)=>h('div',{class:'scn-line '+(peer?'peer':'you')},
+    peer?h('span',{class:'scn-av','aria-hidden':'true'},ini):null,
+    h('div',{class:'scn-bub',tabindex:peer?'-1':null},h('span',{class:'scn-who'},who),h('div',{html:G(html)})));
+  function scene(id,focus){
+    const s=sc[id],box=h('div',{class:'scn-scene'}),opts=h('div',{class:'scn-opts',role:'group','aria-label':'Choose your response'});
+    s.opts.forEach(o=>opts.append(h('button',{class:'btn small secondary',type:'button',onclick:()=>pick(o,opts,box)},o.t)));
+    box.append(h('p',{class:'sr-only'},'Scene: '+s.desc),h('p',{class:'tnote idonly'},'Scene title: '+s.title),line(b.who+' (character placeholder)',s.say,true),opts);
+    log.append(box);
+    if(focus)box.querySelector('.scn-bub').focus(); /* read the question first, then Tab to the responses */
+  }
+  function ending(id){
+    const e=en[id],hd=h('h3',{tabindex:'-1'},e.title),box=h('div',{class:'scn-end'},hd,h('div',{html:G(e.html)}));
+    const acts=h('div',{class:'actions'},h('button',{class:'btn small secondary',type:'button',onclick:()=>{log.innerHTML='';scene('s1',true);}},'Start over'));
+    if(!released)acts.append(h('button',{class:'btn small',type:'button',onclick:e2=>{released=true;e2.currentTarget.remove();ctx.release();}},'Continue to the case file'));
+    box.append(acts);log.append(box);hd.focus();
+  }
+  function go(id){en[id]?ending(id):scene(id,true);}
+  function pick(o,opts,box){
+    opts.hidden=true;
+    box.append(line('You',o.t,false));
+    if(o.fb)box.append(line(b.who,o.fb,true));
+    if(o.go==='retry'){
+      const r=h('button',{class:'btn small',type:'button',onclick:()=>{r.remove();opts.hidden=false;box.append(opts);opts.firstChild.focus();}},'Try again');
+      box.append(r);r.focus();
+    }else if(o.fb){
+      const n=h('button',{class:'btn small',type:'button',onclick:()=>{n.remove();go(o.go);}},'Next');
+      box.append(n);n.focus();
+    }else go(o.go);
+  }
+  scene('s1',false);
+  return h('section',{class:'block'},C.annot(b,'act'),h('div',{class:'scn'},h('div',{class:'qtype'},'Scenario · Not graded'),h('p',{class:'tnote'},b.intro),log));
 };
 
 /* ---------- predict, then reveal (gate) ---------- */

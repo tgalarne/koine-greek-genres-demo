@@ -4,7 +4,7 @@
 const C=window.C,h=C.h,S=C.S;
 const $=s=>document.querySelector(s);
 const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-const GATES={gate:1,predict:1,capstone:1,quiz:1};
+const GATES={gate:1,predict:1,capstone:1,quiz:1,scenario:1};
 
 /* ---------- course structure ---------- */
 const meta=window.MODS_META.map(m=>({n:m.n,title:m.title,optional:m.optional,blurb:m.blurb.replace(/^\s+/,''),lessons:m.lessons}));
@@ -251,6 +251,18 @@ function design(){
       h('h3',{style:'margin-top:var(--space-6)'},f[3]),
       h('p',{class:'tnote'},'Moved from Lesson '+C.label(f[1])+' '+C.lessonMeta(f[1]).title+' (objective'+(f[2].indexOf(' and ')>0?'s ':' ')+f[2]+').'),
       C.lessons[f[0]].blocks.map(b=>C.BLK[b.t](b,{lesson:{id:f[1]},release:()=>{}}))))));
+  /* reflection prompts replaced by a scenario */
+  A(h('div',null,h('h2',null,'Activities replaced by a scenario'),
+    h('p',{class:'tnote'},'Moved from Lesson '+C.label('8.3')+' '+C.lessonMeta('8.3').title+' (objectives 8.3-2, 8.3-3 and 8.3-4). The lesson now uses a branching scenario for these objectives; the original reflection prompts, model answers and rubrics are kept here.'),
+    C.lessons.removed83.blocks.map(b=>C.BLK[b.t](b,{lesson:{id:'8.3'},release:()=>{}}))));
+  /* placeholder replaced by a labeled graphic and check */
+  A(h('div',null,h('h2',null,'Placeholders replaced by a labeled graphic'),
+    h('p',{class:'tnote'},'Moved from Lesson '+C.label('1.4')+' '+C.lessonMeta('1.4').title+' (objective 1.4-4). The lesson now has a labeled graphic with a worked example and a multiple-response check; the original placeholder is kept here.'),
+    C.lessons.removed14.blocks.map(b=>C.BLK[b.t](b,{lesson:{id:'1.4'},release:()=>{}}))));
+  /* placeholders replaced by a process block and check */
+  A(h('div',null,h('h2',null,'Placeholders replaced by a process block'),
+    h('p',{class:'tnote'},'Moved from Lesson '+C.label('5.3')+' '+C.lessonMeta('5.3').title+' (objective 5.3-2). The lesson now has a process block that traces the reasoning from aim to alteration, followed by a sequencing check; the original placeholders are kept here.'),
+    C.lessons.removed53.blocks.map(b=>C.BLK[b.t](b,{lesson:{id:'5.3'},release:()=>{}}))));
   /* per-module map */
   for(let n=1;n<=8;n++){
     const m=C.modules[n];
