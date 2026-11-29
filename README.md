@@ -16,7 +16,7 @@ Progress, graded-item results and optional reflections are saved in the browser'
 - Thesis text reproduced **verbatim** (including footnotes, Greek and the tables as printed), pulled from the PDF. Paragraphs are split, merged or set as bullets only for layout; no text block carries a "verbatim" label or an accent bar. One wording change was made on request: in Lesson 5.2 a semicolon became a period ("in that order. The beginning of chapter four…").
 - All **106 objectives** in `Activity_Assessment_Map.md` have a matching block (the design page checks this live).
 - Each of Modules 1-9 opens with a **Module Overview** page (`#/lesson/4.0` and so on): a short overview, the module-level objectives ("What you will be able to do") and the completion time with a per-lesson table. Lesson-level objectives, Bloom levels, activity types, assessment codes and thesis page references are hidden from learners and shown only with the **ID view** toggle in the top bar.
-- `#/design` lists the course outcomes by module, the cognitive-level and assessment-mix tables (computed from the map), every objective's mapping, and the source-data flags below.
+- `#/design` lists the course outcomes by module, the cognitive-level and assessment-mix tables (computed from the map), every objective's mapping, the source-data flags below, and the content that was replaced while building (data-check tasks, reflection prompts and placeholders kept for reference).
 - Reference pages: Appendix A (verbatim), Appendix B summary tables, Appendix C optative locations, Works Cited.
 
 ## Decisions taken from the planning documents
@@ -37,7 +37,7 @@ Progress, graded-item results and optional reflections are saved in the browser'
 - **Class correspondence** (1.2-2): the thesis adapts the modern four-tier model to ancient Greece but gives no one-to-one table, so the matching is flagged in feedback as the course's reading.
 - **Lesson 4.4** has little thesis text of its own (the thesis passage that links Module 4 to Module 5); it leans on activities and the conclusion's claims.
 - **Banners and media.** Banners are generated SVG (a Greek letter per module). No photographs, audio or video were supplied. The Mediterranean map is a simplified schematic.
-- **Placeholders.** Blocks still to be authored are dashed boxes titled "Placeholder: activity to be added" or "Placeholder: assessment to be added". Currently: 1.2-1 (four-tier recall), 1.4-4 (annotate a news paragraph), 5.2-1 (six alterations recall), and 5.3-2 (reasoning stepper plus its knowledge check). The design page lists those objectives as not built.
+- **Placeholders.** Blocks still to be authored are dashed boxes titled "Placeholder: activity to be added" or "Placeholder: assessment to be added". Currently: 1.2-1 (four-tier recall) and 5.2-1 (six alterations recall). The design page lists those objectives as not built.
 - **Audio summaries.** Each Module Overview page has a short audio summary (about 1.5 to 2 minutes) and its transcript, as a download and as text on the page. The audio files and transcripts are in `media/audio/` (about 28 MB), and the transcript text is also embedded in `js/data/transcripts.js` so it shows when the course is opened from `file://`. Keep the whole folder together when hosting.
 - **Scenario.** Lesson 8.3 ends its reasoning with an ungraded branching scenario (a skeptical seminar peer, three explanations, endings that lead to the case file). It is built from the `scenario` block in `js/assess.js` with text-only characters; the replaced reflection prompts are kept on the Design page.
 - **Labeled graphic.** Lesson 1.4 has an explore-only labeled graphic (a news paragraph set as an image, `media/images/news-paragraph.svg`, with four markers) followed by a multiple-response check. The replaced placeholder is kept on the Design page.
@@ -52,12 +52,13 @@ Progress, graded-item results and optional reflections are saved in the browser'
 index.html
 css/course.css              tokens, layout, components
 js/core.js                  helpers, state, icons, SVG banner/chart/map, C.def
-js/blocks.js                text and display blocks, flashcards, accordion, tabs, process
-js/assess.js                MC/MS, matching, sorting, reordering, reflection, predict, capstone, quiz
+js/blocks.js                text and display blocks, flashcards, accordion, tabs, process, labeled graphic, audio summary
+js/assess.js                MC/MS, matching, sorting, reordering, reflection, scenario, predict, capstone, quiz
 js/app.js                   router, cover, lessons, drawer, progress, design page
 js/data/thesis.js           generated: verbatim thesis text and footnotes per lesson
 js/data/objectives.js       generated: objective map, modules, course outcomes
 js/data/transcripts.js      transcripts of the module audio summaries (embedded text)
 media/audio/                module audio summaries (.m4a) and downloadable transcripts (.txt)
+media/images/               image used by the Lesson 1.4 labeled graphic (.svg)
 js/content/*.js             lessons: m0-m1 ... m8-m9, plus tables.js (shared builders, tables, flags)
 ```
