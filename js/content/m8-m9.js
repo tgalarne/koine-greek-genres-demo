@@ -38,7 +38,35 @@ C.def('8.2',[
   CHART('8.2-1',{hh:'The optative counts',title:'Optatives: raw counts',series:['Luke-Acts','Plutarch’s Caesar'],groups:[{label:'Optatives in the text',vals:[28,1994]}],unit:'Raw counts from Appendix B. For context, the thesis gives 68 optatives among 28,121 verbs in the New Testament (0.24%) and 1,105 in the rest of the Parallel Lives.'}),
   MC('8.2-1','Which interpretation is best supported by the counts?',
     ['Luke-Acts is more optative-rich than the rest of the New Testament (7.95 against 4.94 per 10,000, about 61% more), but far below <em>Caesar</em>.','Luke-Acts has no optatives.','Luke-Acts and <em>Caesar</em> use the optative at the same rate.','<em>Caesar</em> has fewer optatives than the New Testament.'],[0],
-    'The thesis reports 28 of the New Testament’s 68 optatives in Luke-Acts (about 41%) and a 61% higher frequency than in the New Testament as a whole.')
+    'The thesis reports 28 of the New Testament’s 68 optatives in Luke-Acts (about 41%) and a 61% higher frequency than in the New Testament as a whole.'),
+  {t:'scenario',obj:['8.2-2','8.2-3'],who:'Classmate',cont:'Continue',
+    intro:'A classmate is leaning on the raw optative counts. Use the figure-checking routine from Lesson 7.4 to respond: recompute, compare, trace, decide. This scenario is not graded.',
+    scenes:{
+      s1:{title:'Opening claim',desc:'A study room. Your classmate holds up a printout of the optative counts.',
+        say:'<em>Caesar</em> has 1,994 optatives and Luke-Acts only 28. That settles it.',
+        opts:[
+          {t:'“The gap speaks for itself.”',fb:'The texts differ in length, so raw counts mislead.',go:'retry'},
+          {t:'“Recompute the rate first.”',fb:'Good: step 1 of the routine.',go:'s2'},
+          {t:'“Check the rest of Plutarch’s Lives.”',fb:'Good: step 2, compare.',go:'s3'}]},
+      s2:{title:'Recompute',desc:'Your classmate has a calculator open beside Appendix B.',
+        say:'I get 1,246.17 per 10,000 words, and Appendix B says 1,237.05.',
+        opts:[
+          {t:'“Different word counts, 16,001 against 16,119. Flag it.”',fb:'Right: name the cause, flag the disagreement.',go:'s4'},
+          {t:'“Use the bigger one.”',fb:'That silently picks a number.',go:'retry'},
+          {t:'“Ignore the gap.”',fb:'A disagreement between two sources of the same figure is worth reporting.',go:'retry'}]},
+      s3:{title:'Compare',desc:'Your classmate points to a second line in the thesis.',
+        say:'The thesis gives 1,105 for all the other Lives combined.',
+        opts:[
+          {t:'“One short Life has more than the rest together. Recheck the source.”',fb:'Right: the comparison itself flags the figure.',go:'s4'},
+          {t:'“Plutarch loved the optative in <em>Caesar</em>.”',fb:'That explains the figure before verifying it.',go:'retry'},
+          {t:'“Trust the printed figure.”',fb:'A figure that conflicts with another in the same source needs checking first.',go:'retry'}]},
+      s4:{title:'Convergence',desc:'Your classmate sits back and looks at the printout again.',
+        say:'So does the gap need an explanation?',
+        opts:[{t:'“Yes, allowing for error.”',go:'e1'},{t:'“Only after the figures are verified.”',go:'e2'},{t:'“No, it’s an artifact.”',go:'e3'}]}},
+    endings:{
+      e1:{title:'Ending 1: yes, allowing for error',html:'<p>This is close to the course’s own answer: even if the 1,994 is inflated several times over, a gap of about two orders of magnitude would remain, so an explanation is needed. What it leaves out is the routine. Flag the figures that disagree and recheck them first, rather than setting them aside.</p><p> <a href="#/design" target="_blank" rel="noopener">Check the figures yourself on the Design page (opens in a new tab)</a>, under Source-data flags.</p>'},
+      e2:{title:'Ending 2: only after the figures are verified',html:'<p>This matches the course’s model answer. Even allowing for the questionable figures, 28 in Luke-Acts against over a thousand in <em>Caesar</em> (7.95 against several hundred per 10,000 words) differ by orders of magnitude. A gap that large is unlikely to be chance, so an explanation is needed, though the figures should be rechecked and flagged first. The texts differ in length and genre, but the thesis already allows for that by working in relative frequencies.</p><p> <a href="#/design" target="_blank" rel="noopener">Check the figures yourself on the Design page (opens in a new tab)</a>, under Source-data flags.</p>'},
+      e3:{title:'Ending 3: no, it’s an artifact',html:'<p>The routine does not support this. Flagging figures that disagree is not the same as discarding the gap: even if the 1,994 is inflated several times over, a gap of about two orders of magnitude remains, and relative frequencies already allow for the difference in length. An artifact explanation would need evidence of its own.</p><p> <a href="#/design" target="_blank" rel="noopener">Check the figures yourself on the Design page (opens in a new tab)</a>, under Source-data flags.</p>'}}}
 ]);
 
 /* Data-check task (objectives 8.2-2 and 8.2-3): shown on the Design and alignment page under Source-data flags, not inside a lesson */

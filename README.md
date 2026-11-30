@@ -42,6 +42,9 @@ Progress, graded-item results and optional reflections are saved in the browser'
 - **Scenario.** Lesson 8.3 ends its reasoning with an ungraded branching scenario (a skeptical seminar peer, three explanations, endings that lead to the case file). It is built from the `scenario` block in `js/assess.js` with text-only characters; the replaced reflection prompts are kept on the Design page.
 - **Labeled graphic.** Lesson 1.4 has an explore-only labeled graphic (a news paragraph set as an image, `media/images/news-paragraph.svg`, with four markers) followed by a multiple-response check. The replaced placeholder is kept on the Design page.
 - **Process block.** Lesson 5.3 traces Plutarch's reasoning from aim to alteration in a process block (a carousel on wide screens, a stacked list on phones), followed by a sequencing check. The replaced placeholders are kept on the Design page.
+- **Labeled map.** Lesson 3.3 has a labeled map of the Mediterranean (`media/images/mediterranean-map.svg`, with a scale bar and eight markers, blue for Plutarch and orange with a dashed ring for Luke, with a key on the image, badged documented, probable or inferred, plus a list version) in place of the display map, which is kept on the Design page. No distances are printed on the map, so 3.3-2 still requires a calculation.
+- **Check-a-figure process block.** Lesson 7.4 has a process block that teaches a four-step routine (recompute, compare, trace, decide) on the lesson's own figures. It teaches flagging a disagreement rather than correcting it; the 7.4-2 data-check task stays on the Design page.
+- **Second scenario.** Lesson 8.2 ends with an ungraded scenario in which a classmate leans on the raw optative counts and the learner applies the figure-checking routine from Lesson 7.4. Endings follow the 8.2-3 model answer and link to the data-check tasks on the Design page.
 - **Gates.** Continue gates are placed by hand in each lesson, normally after an activity or assessment. Lesson objectives have no gate. Interactive blocks are never split up.
 - **Module 4 has four lessons** (4.1 Luke's Editing Habits, 4.2 Luke's Source Streamlining, 4.3 Plutarch's Sources, 4.4 What the Choices Reveal), so the optional editing module is split into shorter lessons.
 - **Not built:** SCORM/xAPI packaging, a free-text scoring service, drag-and-drop layers.
@@ -59,6 +62,6 @@ js/data/thesis.js           generated: verbatim thesis text and footnotes per le
 js/data/objectives.js       generated: objective map, modules, course outcomes
 js/data/transcripts.js      transcripts of the module audio summaries (embedded text)
 media/audio/                module audio summaries (.m4a) and downloadable transcripts (.txt)
-media/images/               image used by the Lesson 1.4 labeled graphic (.svg)
+media/images/               images used by the labeled graphics in Lessons 1.4 and 3.3 (.svg)
 js/content/*.js             lessons: m0-m1 ... m8-m9, plus tables.js (shared builders, tables, flags)
 ```

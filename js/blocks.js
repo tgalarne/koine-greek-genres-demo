@@ -181,7 +181,7 @@ B.labeled=function(b){
   const G2=wrapGreek;
   const count=h('p',{class:'tnote'},'0 of '+b.markers.length+' markers opened');
   const card=h('div',{class:'lg-card',id:'lgp'+id,role:'dialog','aria-modal':'false',hidden:true});
-  const pins=b.markers.map((m,i)=>h('button',{type:'button',class:'lg-pin'+(m.c?' c':''),'aria-expanded':'false','aria-controls':'lgp'+id,'aria-label':'Marker '+(i+1)+': '+m.title.replace(/[“”]/g,'"'),style:'left:'+m.x+'%;top:'+m.y+'%',onclick:()=>show(i)},String(i+1)));
+  const pins=b.markers.map((m,i)=>h('button',{type:'button',class:'lg-pin'+(m.c?' c':'')+(m.k?' k '+m.k:''),'aria-expanded':'false','aria-controls':'lgp'+id,'aria-label':'Marker '+(i+1)+': '+m.title.replace(/[“”]/g,'"'),style:'left:'+m.x+'%;top:'+m.y+'%',onclick:()=>show(i)},String(i+1)));
   function close(back){
     const was=open;open=-1;card.hidden=true;card.innerHTML='';stage.classList.remove('open');
     pins.forEach(p=>{p.inert=false;p.setAttribute('aria-expanded','false');p.classList.remove('on');});
@@ -190,7 +190,7 @@ B.labeled=function(b){
   function show(i){
     open=i;seen.add(i);const m=b.markers[i];
     pins.forEach((p,k)=>{p.inert=true;p.setAttribute('aria-expanded',k===i?'true':'false');p.classList.toggle('on',k===i);if(seen.has(k))p.classList.add('seen');});
-    const t=h('h3',{id:'lgt'+id,tabindex:'-1',html:G2(m.title)});
+    const t=h('h3',{id:'lgt'+id,tabindex:'-1',html:G2(m.title).replace(/\s*\((documented|probable|inferred)\)\s*$/,' <span class="lg-badge">$1</span>')});
     card.setAttribute('aria-labelledby','lgt'+id);
     card.innerHTML='';card.append(t,h('div',{html:G2(m.html)}),h('button',{type:'button',class:'btn small secondary',onclick:()=>close(true)},'Close marker '+(i+1)));
     card.hidden=false;stage.classList.add('open');t.focus({preventScroll:true});
@@ -198,7 +198,9 @@ B.labeled=function(b){
   }
   const stage=h('div',{class:'lg-stage'},h('img',{src:b.img,alt:b.alt,draggable:'false'}),pins,card);
   const wrap=h('div',{class:'lg',style:'max-width:'+(b.w||760)+'px',onkeydown:e=>{if(e.key==='Escape'&&open>=0){e.preventDefault();close(true);}}},stage,count,
-    b.text?h('details',{class:'transcript'},h('summary',null,'Read the paragraph as text'),h('p',{html:G2(b.text)})):null);
+    b.text?h('details',{class:'transcript'},h('summary',null,'Read the paragraph as text'),h('p',{html:G2(b.text)})):null,
+    /* the same information as a list, because an image is hard to use with a screen reader */
+    b.list?h('details',{class:'transcript'},h('summary',null,b.list),h('ul',null,b.markers.map(m=>h('li',{html:'<strong>'+G2(m.title)+'</strong>: '+G2(m.html.replace(/<\/?p>/g,''))})))):null);
   return C.sec(b,[b.intro?h('p',null,b.intro):null,wrap],{prose:true});
 };
 B.seattime=function(b){

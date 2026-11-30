@@ -200,7 +200,7 @@ B.scenario=function(b,ctx){
   function ending(id){
     const e=en[id],hd=h('h3',{tabindex:'-1'},e.title),box=h('div',{class:'scn-end'},hd,h('div',{html:G(e.html)}));
     const acts=h('div',{class:'actions'},h('button',{class:'btn small secondary',type:'button',onclick:()=>{log.innerHTML='';scene('s1',true);}},'Start over'));
-    if(!released)acts.append(h('button',{class:'btn small',type:'button',onclick:e2=>{released=true;e2.currentTarget.remove();ctx.release();}},'Continue to the case file'));
+    if(!released)acts.append(h('button',{class:'btn small',type:'button',onclick:e2=>{released=true;e2.currentTarget.remove();ctx.release();}},(b.cont||'Continue to the case file')));
     box.append(acts);log.append(box);hd.focus();
   }
   function go(id){en[id]?ending(id):scene(id,true);}

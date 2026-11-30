@@ -179,6 +179,13 @@ C.def('7.4',[
   MC('7.4-1','Matthew has 17,921 total words and 1,542 unique words. What is its vocabulary density?',
     ['11.621','1.542','17.921','8.515'],[0],
     '17,921 ÷ 1,542 = 11.621, matching the table.'),
+  PROC('7.4-2','Check a figure',[
+    {h:'Recompute',html:'<p>Redo the calculation from the stated inputs. Example: 19,119 ÷ 3,724 = 5.134, not the printed 4.328.</p>'},
+    {h:'Compare',html:'<p>Set the figure against the same quantity elsewhere. The density of 4.328 only works with 16,119 words (16,119 ÷ 3,724).</p>'},
+    {h:'Trace',html:'<p>Follow the figure to its appendix. Appendix A, footnote 155, gives 16,119.</p>'},
+    {h:'Decide',html:'<p>State what disagrees and what stays unresolved. Do not quietly pick a number.</p>'}],
+    {h:'Flag, don’t fix',html:'<p>A figure that fails a check is flagged, not discarded.</p>'},
+    {h:'Check a figure',html:'A figure is a claim. Check it before you rely on it.'}),
   gate('Continue'),
   {t:'thesis',id:'7.4',from:2,to:7,bullets:[{from:'assorted details, grammatically unnecessary genitive absolutes, adverbs in double adverbial expressions of place, direct references to fulfilled requests, unnecessary explanatory purpose clauses, and the effect of Jesus’ words.<sup>125</sup>',colon:true,items:['Assorted details','Grammatically unnecessary genitive absolutes','Adverbs in double adverbial expressions of place','Direct references to fulfilled requests','Unnecessary explanatory purpose clauses','The effect of Jesus’ words<sup>125</sup>']},{from:'shorten dialogue, replace periphrastic constructions with simple verbs, and replace ἵνα clauses with infinitives.',colon:true,items:['Shorten dialogue','Replace periphrastic constructions with simple verbs','Replace ἵνα clauses with infinitives']}]},
   ACC('7.4-3','The limits of the data',[

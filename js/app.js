@@ -263,6 +263,10 @@ function design(){
   A(h('div',null,h('h2',null,'Placeholders replaced by a process block'),
     h('p',{class:'tnote'},'Moved from Lesson '+C.label('5.3')+' '+C.lessonMeta('5.3').title+' (objective 5.3-2). The lesson now has a process block that traces the reasoning from aim to alteration, followed by a sequencing check; the original placeholders are kept here.'),
     C.lessons.removed53.blocks.map(b=>C.BLK[b.t](b,{lesson:{id:'5.3'},release:()=>{}}))));
+  /* display map replaced by a labeled map */
+  A(h('div',null,h('h2',null,'Display map replaced by a labeled map'),
+    h('p',{class:'tnote'},'Moved from Lesson '+C.label('3.3')+' '+C.lessonMeta('3.3').title+' (objective 3.3-1). The lesson now has a labeled map with eight markers and a scale bar. The original display map, which printed the distance between the birthplaces on the map, is kept here.'),
+    C.lessons.removed33.blocks.map(b=>C.BLK[b.t](b,{lesson:{id:'3.3'},release:()=>{}}))));
   /* per-module map */
   for(let n=1;n<=8;n++){
     const m=C.modules[n];

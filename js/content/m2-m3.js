@@ -190,6 +190,11 @@ C.def('3.2',[
     'The thesis states the uncertainty applies to a lesser degree to Plutarch than to Luke.')
 ]);
 
+/* Display map ("Where they came from"), replaced in Lesson 3.3 by a labeled map: shown on the Design and alignment page, not inside a lesson */
+C.def('removed33',[
+  {t:'map',h:'Where they came from'}
+]);
+
 C.def('3.3',[
   {t:'thesis',id:'3.3',from:0,to:1,splitAt:['Both were also well-travelled']},
   MATCH('3.3-3','Mind-map task: place each statement in the branch where it belongs.',
@@ -204,7 +209,20 @@ C.def('3.3',[
     ['Luke was born before Plutarch.','Their lifetimes overlapped for roughly half a century, with Plutarch about twenty years older.','They lived in different millennia.','They never lived at the same time.'],[1],
     'Plutarch (about AD 46–47) was about twenty years older than Luke (about AD 66), and the lives overlapped from about AD 66 to about AD 120.'),
   gate('Continue'),
-  {t:'map',h:'Where they came from'},
+  {t:'labeled',obj:'3.3-1',h:'Where they came from',w:760,
+    intro:'Open each numbered marker to see where each author is documented, probable or inferred to have been. Use the scale bar to estimate distances.',
+    img:'media/images/mediterranean-map.svg',
+    alt:'Schematic map of the eastern Mediterranean showing Greece, the Aegean Sea, Asia Minor, Italy and the coast of Egypt, with place names, a scale bar in miles, and a key to the two marker colors. Coastlines are simplified.',
+    list:'Read the markers as a list',
+    markers:[
+      {c:true,k:'plutarch',x:5.0,y:18.9,title:'Rome and northern Italy: Plutarch (documented)',html:'<p>Diplomatic missions to Rome in the 70s and a second journey in the 90s.</p>'},
+      {c:true,k:'plutarch',x:40.1,y:39.0,title:'Chaeronea: Plutarch (probable)',html:'<p>Born about AD 46 or 47, probably in his family’s home, into a family of independent means.</p>'},
+      {c:true,k:'plutarch',x:43.9,y:56.7,title:'Athens: Plutarch (documented)',html:'<p>About AD 66 he studied under the Platonist Ammonius, and later gained citizen rights.</p>'},
+      {c:true,k:'plutarch',x:68.4,y:77.6,title:'Alexandria: Plutarch (documented)',html:'<p>One of his recorded destinations.</p>'},
+      {c:true,k:'luke',x:47.0,y:21.6,title:'Philippi: Luke (documented)',html:'<p>Travelled there at the very least.</p>'},
+      {c:true,k:'luke',x:63.5,y:37.6,title:'Troas: Luke (documented)',html:'<p>Travelled there at the very least.</p>'},
+      {c:true,k:'luke',x:56.2,y:56.6,title:'Europe and Asia Minor: Luke (inferred)',html:'<p>Other travel with Paul is likely, but not recorded.</p>'},
+      {c:true,k:'luke',x:88.1,y:68.4,title:'Antioch in Syria: Luke’s birthplace (probable)',html:'<p>Possibilities for his birthplace include Antioch in Syria, Troas and Philippi, but Antioch is the most widely accepted and likely.</p>'}]},
   MC('3.3-2','Use the timeline and the map. What is the overlap in years, and what is the straight-line distance between their birthplaces, according to the thesis?',
     ['About 20 years; 1,300 miles','About 54 years (the thesis says fifty); 750 miles','About 84 years; 750 miles','About 54 years; 1,300 miles (straight line)'],[1],
     'Plutarch’s life runs to about AD 120 and Luke’s begins about AD 66, so the overlap is about 54 years (the thesis rounds to fifty). The birthplaces are 750 miles apart; 1,300 miles is the journey by land.'),

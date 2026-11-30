@@ -307,7 +307,7 @@ window.OBJ=[
 "id": "3.3-1",
 "lvl": "U",
 "obj": "Compare the two authors' lives, using the timeline, and explain how their time spans overlap.",
-"act": "Timeline + map (display)",
+"act": "Timeline (display) + labeled map (explore)",
 "asm": "MC",
 "note": "Compare lives"
 },
@@ -731,7 +731,7 @@ window.OBJ=[
 "id": "7.4-2",
 "lvl": "An",
 "obj": "Check the reported figures against each other and identify any that do not agree.",
-"act": "Table with the reported figures",
+"act": "Table with the reported figures (design page); worked routine as a process block in the lesson",
 "asm": "MS",
 "note": "Select the figures that disagree (see data check)"
 },
@@ -795,7 +795,7 @@ window.OBJ=[
 "id": "8.2-2",
 "lvl": "E",
 "obj": "Assess the reliability of the optative counts, including any figure that looks questionable.",
-"act": "Data-check task",
+"act": "Data-check task (design page); applied in the Lesson 8.2 scenario",
 "asm": "MS",
 "note": "Select the figure that looks wrong"
 },
@@ -803,7 +803,7 @@ window.OBJ=[
 "id": "8.2-3",
 "lvl": "E",
 "obj": "Judge whether the difference in counts is large enough to need an explanation.",
-"act": "Accordion + prompt",
+"act": "Accordion + prompt (design page); judged in the Lesson 8.2 scenario endings",
 "asm": "REF",
 "note": "Learner judges whether the gap needs explaining; model answer"
 },

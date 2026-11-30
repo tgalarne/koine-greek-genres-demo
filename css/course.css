@@ -427,12 +427,16 @@ details.transcript[open] summary{border-bottom:1px solid var(--color-hair);margi
 .lg{margin:var(--space-4) auto 0}
 .lg-stage{position:relative;line-height:0}
 .lg-stage img{display:block;width:100%;height:auto;border:1px solid var(--color-border);border-radius:var(--radius-sm);-webkit-user-drag:none;user-select:none}
-.lg-pin{position:absolute;transform:translate(-50%,calc(-100% - 3px));width:clamp(24px,4.2vw,32px);height:clamp(24px,4.2vw,32px);padding:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px #1F3A5F;background:#1F3A5F;color:#fff;font:800 var(--text-sm)/1 var(--font-body);cursor:pointer;display:flex;align-items:center;justify-content:center;animation:lgpulse 2s ease-out infinite}
-/* the image is white in both themes, so markers use the light-theme blue and white, not the theme tokens */
+.lg-pin{--pc:#1F3A5F;--rw:2px;position:absolute;transform:translate(-50%,calc(-100% - 3px));width:clamp(24px,4.2vw,32px);height:clamp(24px,4.2vw,32px);padding:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 var(--rw) var(--pc);background:var(--pc);color:#fff;font:800 var(--text-sm)/1 var(--font-body);cursor:pointer;display:flex;align-items:center;justify-content:center;animation:lgpulse 2s ease-out infinite}
+/* the image is white in both themes, so markers use the light-theme blue and orange (accent) with white numbers, not the theme tokens */
+.lg-pin.luke{--pc:#9C3D2A;--rw:0px}
+/* Luke's markers also have a dashed outer ring (Plutarch's have a solid one), so color is not the only cue */
+.lg-pin.luke::after{content:'';position:absolute;inset:-5px;border:2px dashed var(--pc);border-radius:50%;pointer-events:none}
 .lg-pin.c{transform:translate(-50%,-50%)}
 .lg-pin.seen{animation:none;opacity:.85}
 .lg-pin.on{animation:none;background:#9C3D2A;box-shadow:0 0 0 2px #9C3D2A}
-@keyframes lgpulse{0%{box-shadow:0 0 0 2px #1F3A5F,0 0 0 2px rgba(31,58,95,.35)}70%{box-shadow:0 0 0 2px #1F3A5F,0 0 0 10px rgba(31,58,95,0)}100%{box-shadow:0 0 0 2px #1F3A5F,0 0 0 2px rgba(31,58,95,0)}}
+.lg-pin.k.on{background:#fff;color:var(--pc);border-color:var(--pc);box-shadow:0 0 0 var(--rw) var(--pc)}
+@keyframes lgpulse{0%{box-shadow:0 0 0 var(--rw) var(--pc),0 0 0 2px rgba(0,0,0,.25)}70%{box-shadow:0 0 0 var(--rw) var(--pc),0 0 0 10px rgba(0,0,0,0)}100%{box-shadow:0 0 0 var(--rw) var(--pc),0 0 0 2px rgba(0,0,0,0)}}
 @media (prefers-reduced-motion:reduce){.lg-pin{animation:none}}
 /* the card opens over the image: smaller than the image, centered, with the image dimmed behind it so it reads as a layer on top */
 .lg-stage.open::after{content:'';position:absolute;inset:0;z-index:1;background:rgba(0,0,0,.35);border-radius:var(--radius-sm)}
@@ -442,3 +446,6 @@ details.transcript[open] summary{border-bottom:1px solid var(--color-hair);margi
 .lg-card>div p{margin:0;font-size:var(--text-sm)}
 .lg-card .btn{height:40px;min-height:40px;padding:0 var(--space-4);font-size:var(--text-xs)}
 .optfb{display:block;margin-top:4px;font-size:var(--text-sm);color:var(--color-text-muted)}
+
+/* badge in a labeled-graphic card title (text, so meaning is not carried by color alone) */
+.lg-badge{display:inline-block;vertical-align:middle;margin-left:6px;padding:2px 8px;border:1px solid currentColor;border-radius:var(--radius-pill);font:700 var(--text-xs)/1.3 var(--font-body);text-transform:uppercase;letter-spacing:.06em}
